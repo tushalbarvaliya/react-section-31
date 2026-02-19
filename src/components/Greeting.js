@@ -1,12 +1,19 @@
-import React from 'react'
+import React, { useState } from "react";
 
 const Greeting = () => {
+  const [changeTest, setChangeText] = useState(false);
+  function handelChangeText() {
+    setChangeText(true);
+  }
   return (
     <div>
       <h2>Hello world!</h2>
-      <p>It's good to See you.</p>
-    </div>
-  )
-}
+      {!changeTest && <p>It's good to See you.</p>}
+      {changeTest && <p>Changed!</p>}
 
-export default Greeting
+      <button onClick={handelChangeText}>Change Text!</button>
+    </div>
+  );
+};
+
+export default Greeting;
